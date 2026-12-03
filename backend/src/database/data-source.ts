@@ -17,10 +17,17 @@ import { ResearchArticle } from '../entities/ResearchArticle';
 import { LearningActivity } from '../entities/LearningActivity';
 import { LearningProgress } from '../entities/LearningProgress';
 
+const useSsl =
+  env.DATABASE_URL.includes('sslmode=require') ||
+  env.DATABASE_URL.includes('neon.tech') ||
+  env.DATABASE_URL.includes('prisma.io') ||
+  Boolean(process.env.VERCEL);
+
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url: env.DATABASE_URL,
-  synchronize: env.NODE_ENV === 'development',
+  ssl: useSsl ? { rejectUnauthorized: false } : false,
+  synchronize: env.NODE_ENV !== 'test',
   logging: false,
   entities: [
     User,

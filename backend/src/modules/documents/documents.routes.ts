@@ -15,7 +15,9 @@ import { AppError } from '../../middleware/error.middleware';
 const router = Router();
 router.use(requireAuth);
 
-const uploadDir = path.resolve(process.cwd(), env.UPLOAD_DIR);
+const uploadDir = process.env.VERCEL
+  ? '/tmp/nexus-uploads'
+  : path.resolve(process.cwd(), env.UPLOAD_DIR);
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
