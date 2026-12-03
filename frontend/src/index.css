@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root,
+.dark {
+  --bg-primary: #090B10;
+  --bg-secondary: #10141D;
+  --bg-sidebar: #0C1018;
+  --bg-elevated: #151B26;
+  --accent-primary: #8B7CFF;
+  --accent-secondary: #42D6C5;
+  --text-primary: #F4F5FA;
+  --text-secondary: #9299AA;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --surface-hover: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  color-scheme: dark;
+}
+
+.light {
+  --bg-primary: #F8F9FC;
+  --bg-secondary: #FFFFFF;
+  --bg-sidebar: #F1F3F8;
+  --bg-elevated: #FFFFFF;
+  --accent-primary: #6D5DF6;
+  --accent-secondary: #0D9488;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --surface-hover: rgba(15, 23, 42, 0.04);
+  --grid-line: rgba(15, 23, 42, 0.03);
+  color-scheme: light;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Subtle architectural grid texture */
+.nexus-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Markdown & Prose styling */
+.nexus-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.nexus-prose h1,
+.nexus-prose h2,
+.nexus-prose h3,
+.nexus-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.35em;
+  margin-bottom: 0.55em;
+  color: var(--text-primary);
+}
+
+.nexus-prose h1 { font-size: 1.35rem; }
+.nexus-prose h2 { font-size: 1.15rem; }
+.nexus-prose h3 { font-size: 1.02rem; }
+
+.nexus-prose p {
+  margin-bottom: 0.85em;
+}
+
+.nexus-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.nexus-prose ul,
+.nexus-prose ol {
+  margin: 0.65em 0 0.95em 1.25em;
+}
+
+.nexus-prose ul { list-style-type: disc; }
+.nexus-prose ol { list-style-type: decimal; }
+
+.nexus-prose li {
+  margin-bottom: 0.35em;
+}
+
+.nexus-prose a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nexus-prose blockquote {
+  border-left: 2px solid var(--accent-primary);
+  padding-left: 1rem;
+  margin: 0.9em 0;
+  color: var(--text-secondary);
+}
+
+.nexus-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875rem;
+}
+
+.nexus-prose th,
+.nexus-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.nexus-prose th {
+  background-color: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.nexus-prose :not(pre) > code {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 0.12rem 0.36rem;
+  border-radius: 4px;
+  font-size: 0.84em;
+  color: var(--accent-secondary);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
