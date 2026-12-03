@@ -42,9 +42,7 @@ describe('NEXUS AI Frontend Components', () => {
 
   it('DashboardPage renders welcome heading and all 6 learning mode cards', () => {
     renderWithProviders(<DashboardPage />);
-    expect(
-      screen.getByText('Your intelligence. Your learning. Your next breakthrough.')
-    ).toBeInTheDocument();
+    expect(screen.getByText('INTELLIGENCE, IN MOTION.')).toBeInTheDocument();
     expect(screen.getByText('GATE Preparation')).toBeInTheDocument();
     expect(screen.getByText('AI & LLM Research')).toBeInTheDocument();
     expect(screen.getByText('FDE Mentor')).toBeInTheDocument();

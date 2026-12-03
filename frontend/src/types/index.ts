@@ -179,7 +179,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'GATE Tutor',
     description: 'CS fundamentals, PYQ-style practice, numericals, MSQs, and formula sheets.',
     route: '/app/gate',
-    accent: '#8B7CFF',
+    accent: '#D43C2F',
     starterPrompts: [
       'Explain Dijkstra vs Bellman-Ford with negative edge cases and a GATE-level MCQ.',
       'Walk through Virtual Memory page replacement (LRU vs Optimal) with Belady’s anomaly.',
@@ -192,7 +192,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'AI Research',
     description: 'Transformers, attention, RAG, LoRA/QLoRA, inference, agents, and paper breakdowns.',
     route: '/app/ai-research',
-    accent: '#42D6C5',
+    accent: '#E3B83E',
     starterPrompts: [
       'Compare Grouped-Query Attention (GQA) vs Multi-Head Latent Attention (MLA) in KV cache memory.',
       'Explain how FlashAttention reduces HBM I/O without approximating attention.',
@@ -205,7 +205,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'FDE Mentor',
     description: 'Forward Deployed Engineer scenarios, production debugging, APIs, and customer architecture.',
     route: '/app/fde-mentor',
-    accent: '#60A5FA',
+    accent: '#46634F',
     starterPrompts: [
       'Simulate a customer discovery & architecture review for an enterprise RAG deployment.',
       'How do you debug p99 latency spikes in a streaming LLM orchestration service?',
@@ -218,7 +218,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'Software Dev',
     description: 'Code debugging, line-by-line walkthroughs, test generation, and security reviews.',
     route: '/app/software-development',
-    accent: '#F59E0B',
+    accent: '#282725',
     starterPrompts: [
       'Review a TypeScript Express middleware for JWT refresh rotation race conditions.',
       'Explain how to structure idempotent REST endpoints with PostgreSQL transactions.',
@@ -231,7 +231,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'System Design',
     description: 'Scalability, distributed systems, sharding, caching, queues, and Mermaid architectures.',
     route: '/app/system-design',
-    accent: '#EC4899',
+    accent: '#D43C2F',
     starterPrompts: [
       'Design a distributed rate limiter supporting sliding window counters across regions.',
       'Architect a real-time collaborative document workspace with conflict resolution.',
@@ -244,7 +244,7 @@ export const LEARNING_MODES: LearningModeMeta[] = [
     shortTitle: 'General',
     description: 'Flexible technical & analytical mentor for broad exploration and problem solving.',
     route: '/app',
-    accent: '#A78BFA',
+    accent: '#46634F',
     starterPrompts: [
       'Help me build a 12-week roadmap balancing GATE CS and AI engineering.',
       'Explain CAP theorem vs PACELC with concrete database examples.',

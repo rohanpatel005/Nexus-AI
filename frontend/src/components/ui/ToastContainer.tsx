@@ -15,25 +15,26 @@ export function ToastContainer() {
               : t.type === 'error' || t.type === 'warning'
               ? AlertCircle
               : Info;
-          const colorClass =
+          const barColor =
             t.type === 'success'
-              ? 'text-[#42D6C5]'
+              ? 'var(--accent-green)'
               : t.type === 'error'
-              ? 'text-rose-400'
+              ? 'var(--accent-primary)'
               : t.type === 'warning'
-              ? 'text-amber-400'
-              : 'text-[#8B7CFF]';
+              ? 'var(--accent-yellow)'
+              : 'var(--text-primary)';
 
           return (
             <motion.div
               key={t.id}
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 16 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto flex items-start gap-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2.5 shadow-xl backdrop-blur-md"
+              className="pointer-events-auto flex items-start gap-2.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2.5 shadow-lg"
+              style={{ borderLeftWidth: '4px', borderLeftColor: barColor }}
             >
-              <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${colorClass}`} />
+              <Icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: barColor }} />
               <p className="flex-1 text-xs leading-relaxed text-[var(--text-primary)]">{t.message}</p>
               <button
                 onClick={() => removeToast(t.id)}

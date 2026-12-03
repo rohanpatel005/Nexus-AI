@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookMarked, Cpu, FileText, Globe, Sparkles, Upload, X, Trash2 } from 'lucide-react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { BookMarked, Cpu, FileText, Globe, Sparkles, Trash2, Upload, X } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
 import { useUIStore } from '@/stores/useUIStore';
+import { panelReveal } from '@/animations/variants';
 import { LEARNING_MODES, type Citation, type UploadedDocument } from '@/types';
 
 interface RightContextPanelProps {
@@ -86,20 +87,20 @@ export function RightContextPanel({
 
   return (
     <motion.aside
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="flex h-full w-80 shrink-0 flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
+      variants={panelReveal}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex h-full w-80 shrink-0 flex-col border-l border-[var(--border-strong)] bg-[var(--bg-secondary)]"
     >
-      <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-4">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-          Workspace Context
+      <div className="flex h-12 items-center justify-between border-b border-[var(--border-subtle)] px-4">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)]">
+          Context Panel
         </span>
         <button
           type="button"
           onClick={() => setRightPanelOpen(false)}
-          className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+          className="p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
           aria-label="Close context panel"
         >
           <X className="h-4 w-4" />
@@ -107,38 +108,38 @@ export function RightContextPanel({
       </div>
 
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
-        {/* Current Model & Mode */}
-        <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-primary)]">
-            <Cpu className="h-3.5 w-3.5 text-[#8B7CFF]" />
-            <span>Active Intelligence</span>
+        {/* 01 Active Intelligence */}
+        <section className="border border-[var(--border-strong)] bg-[var(--bg-primary)] p-3">
+          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+            <Cpu className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            <span>01 / Active Intelligence</span>
           </div>
-          <div className="mt-2 space-y-1 text-[11px] text-[var(--text-secondary)]">
+          <div className="mt-2.5 space-y-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
             <div className="flex justify-between">
-              <span>Provider</span>
-              <span className="font-mono uppercase text-[var(--text-primary)]">{selectedProvider}</span>
+              <span>PROVIDER</span>
+              <span className="uppercase text-[var(--text-primary)]">{selectedProvider}</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span>MODEL</span>
+              <span className="truncate text-[var(--text-primary)]">{selectedModel}</span>
             </div>
             <div className="flex justify-between">
-              <span>Model</span>
-              <span className="font-mono text-[var(--text-primary)]">{selectedModel}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Mode</span>
-              <span className="text-[#42D6C5]">{modeMeta.shortTitle}</span>
+              <span>MODE</span>
+              <span className="font-semibold text-[var(--accent-green)]">{modeMeta.shortTitle}</span>
             </div>
           </div>
         </section>
 
-        {/* Uploaded Documents */}
+        {/* 02 Uploaded Documents */}
         <section>
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)]">
-              <FileText className="h-3.5 w-3.5 text-[#42D6C5]" />
-              Documents ({documents.length})
+            <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+              <FileText className="h-3.5 w-3.5 text-[var(--accent-green)]" />
+              02 / Documents ({documents.length})
             </span>
-            <label className="cursor-pointer rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:border-[#8B7CFF] hover:text-[var(--text-primary)]">
+            <label className="cursor-pointer border border-[var(--border-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)] hover:border-[var(--accent-primary)]">
               <span className="inline-flex items-center gap-1">
-                <Upload className="h-3 w-3" /> Upload
+                <Upload className="h-3 w-3" /> UPLOAD
               </span>
               <input
                 type="file"
@@ -156,20 +157,20 @@ export function RightContextPanel({
             {documents.map((doc) => (
               <div
                 key={doc.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-2"
+                className="flex items-center justify-between gap-2 border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-2"
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-medium text-[var(--text-primary)]">
                     {doc.originalName}
                   </div>
-                  <div className="text-[10px] text-[var(--text-secondary)]">
-                    {(doc.sizeBytes / 1024).toFixed(1)} KB {doc.pageCount ? `• ${doc.pageCount}p` : ''}
+                  <div className="font-mono text-[10px] text-[var(--text-secondary)]">
+                    {(doc.sizeBytes / 1024).toFixed(1)} KB {doc.pageCount ? `• ${doc.pageCount}P` : ''}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => deleteDocMutation.mutate(doc.id)}
-                  className="rounded p-1 text-[var(--text-secondary)] hover:text-rose-400"
+                  className="p-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
                   aria-label="Delete document"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -178,41 +179,43 @@ export function RightContextPanel({
             ))}
             {documents.length === 0 && (
               <p className="text-[11px] text-[var(--text-secondary)]">
-                Upload PDF, DOCX, MD, or TXT files for grounded Q&A.
+                Attach PDF, DOCX, MD, or TXT files for grounded Q&A.
               </p>
             )}
           </div>
         </section>
 
-        {/* Research / Grounding Citations */}
+        {/* 03 Citations */}
         {citations.length > 0 && (
           <section>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)]">
-              <Globe className="h-3.5 w-3.5 text-[#42D6C5]" />
-              Sources ({citations.length})
+            <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+              <Globe className="h-3.5 w-3.5 text-[var(--accent-yellow)]" />
+              03 / Sources ({citations.length})
             </div>
             <div className="space-y-1.5">
               {citations.map((c, idx) => (
                 <a
                   key={idx}
-                  href={c.url}
-                  target="_blank"
+                  href={c.url || '#'}
+                  target={c.url ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 text-xs transition-colors hover:border-[#42D6C5]/50"
+                  className="block border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 text-xs transition-colors hover:border-[var(--text-primary)]"
                 >
                   <div className="truncate font-medium text-[var(--text-primary)]">{c.title}</div>
-                  <div className="truncate text-[10px] text-[var(--text-secondary)]">{c.source || c.url}</div>
+                  <div className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                    {c.source || c.url}
+                  </div>
                 </a>
               ))}
             </div>
           </section>
         )}
 
-        {/* Related Prompts */}
+        {/* 04 Related Prompts */}
         <section>
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)]">
-            <Sparkles className="h-3.5 w-3.5 text-[#8B7CFF]" />
-            Related Topics
+          <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            04 / Related Prompts
           </div>
           <div className="space-y-1.5">
             {modeMeta.starterPrompts.map((p, idx) => (
@@ -220,7 +223,7 @@ export function RightContextPanel({
                 key={idx}
                 type="button"
                 onClick={() => onQuickPrompt?.(p)}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 text-left text-[11px] leading-relaxed text-[var(--text-secondary)] transition-colors hover:border-[#8B7CFF]/50 hover:text-[var(--text-primary)]"
+                className="w-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5 text-left text-[11px] leading-relaxed text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               >
                 {p}
               </button>
@@ -228,11 +231,11 @@ export function RightContextPanel({
           </div>
         </section>
 
-        {/* Quick Study Note */}
+        {/* 05 Quick Study Note */}
         <section>
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)]">
-            <BookMarked className="h-3.5 w-3.5 text-[#8B7CFF]" />
-            Quick Study Note
+          <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+            <BookMarked className="h-3.5 w-3.5 text-[var(--accent-green)]" />
+            05 / Quick Study Note
           </div>
           <div className="space-y-2">
             <input
@@ -240,22 +243,22 @@ export function RightContextPanel({
               value={noteTitle}
               onChange={(e) => setNoteTitle(e.target.value)}
               placeholder="Note title..."
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+              className="w-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)]"
             />
             <textarea
               rows={3}
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               placeholder="Capture key takeaways..."
-              className="w-full resize-none rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+              className="w-full resize-none border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)]"
             />
             <button
               type="button"
               disabled={!noteContent.trim() || saveNoteMutation.isPending}
               onClick={() => saveNoteMutation.mutate()}
-              className="w-full rounded-lg bg-[#8B7CFF] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+              className="w-full bg-[var(--accent-primary)] px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-[#F8F5ED] transition-opacity hover:opacity-90 disabled:opacity-40"
             >
-              Save Note
+              SAVE TO LIBRARY
             </button>
           </div>
         </section>

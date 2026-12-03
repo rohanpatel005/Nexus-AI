@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useUIStore } from '@/stores/useUIStore';
+import { EditorialCard } from '@/components/bauhaus/EditorialCard';
 import { LEARNING_MODES, type AIProviderName, type LearningMode, type ProviderStatus, type UserPreference } from '@/types';
 
 export function SettingsPage() {
@@ -125,51 +126,61 @@ export function SettingsPage() {
   const getStatus = (p: AIProviderName) => providers.find((x) => x.provider === p);
 
   return (
-    <div className="h-full w-full overflow-y-auto nexus-grid-bg">
+    <div className="h-full w-full overflow-y-auto bauhaus-grid-bg">
       <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-            <Sliders className="h-5 w-5 text-[#8B7CFF]" />
+        <div className="border-b border-[var(--border-strong)] pb-6">
+          <div className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em]">
+            <Sliders className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            SYSTEM CONFIGURATION
+          </div>
+          <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             Settings & Personalization
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Configure your workspace appearance, AI providers, default models, and data controls.
+            Configure appearance, AI providers, default models, and data controls.
           </p>
         </div>
 
-        {/* General & Appearance */}
-        <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            General & Appearance
-          </h2>
+        {/* 01 General & Appearance */}
+        <EditorialCard
+          indexLabel="01 / PREFERENCES"
+          title="General & Appearance"
+          accentColor="var(--accent-primary)"
+        >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[var(--text-secondary)]">Display Name</label>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                Display Name
+              </label>
               <input
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+                className="w-full border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--text-secondary)]">Theme</label>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                Theme
+              </label>
               <select
-                value={prefs.theme || 'dark'}
+                value={prefs.theme || 'light'}
                 onChange={(e) => setPrefs((p) => ({ ...p, theme: e.target.value as 'dark' | 'light' }))}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                className="w-full border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
               >
-                <option value="dark">Dark (Default)</option>
-                <option value="light">Light</option>
+                <option value="light">Warm Ivory (Bauhaus Light)</option>
+                <option value="dark">Bauhaus Dark (#22211F)</option>
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--text-secondary)]">Default Learning Mode</label>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                Default Learning Mode
+              </label>
               <select
                 value={prefs.defaultLearningMode || 'general'}
                 onChange={(e) =>
                   setPrefs((p) => ({ ...p, defaultLearningMode: e.target.value as LearningMode }))
                 }
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                className="w-full border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
               >
                 {LEARNING_MODES.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -179,7 +190,9 @@ export function SettingsPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--text-secondary)]">Response Style</label>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                Response Style
+              </label>
               <select
                 value={prefs.responseStyle || 'balanced'}
                 onChange={(e) =>
@@ -188,7 +201,7 @@ export function SettingsPage() {
                     responseStyle: e.target.value as UserPreference['responseStyle'],
                   }))
                 }
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                className="w-full border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
               >
                 <option value="balanced">Balanced</option>
                 <option value="concise">Concise</option>
@@ -204,7 +217,7 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={Boolean(prefs.autoFallback ?? true)}
                 onChange={(e) => setPrefs((p) => ({ ...p, autoFallback: e.target.checked }))}
-                className="accent-[#8B7CFF]"
+                className="accent-[var(--accent-primary)]"
               />
               Enable automatic free-tier fallback on rate limit / outage
             </label>
@@ -213,7 +226,7 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={Boolean(prefs.reducedMotion)}
                 onChange={(e) => setPrefs((p) => ({ ...p, reducedMotion: e.target.checked }))}
-                className="accent-[#8B7CFF]"
+                className="accent-[var(--accent-primary)]"
               />
               Reduced motion
             </label>
@@ -224,41 +237,39 @@ export function SettingsPage() {
               type="button"
               disabled={savePrefsMutation.isPending}
               onClick={() => savePrefsMutation.mutate()}
-              className="rounded-lg bg-[#8B7CFF] px-4 py-2 text-xs font-medium text-white hover:opacity-90"
+              className="bg-[var(--accent-primary)] px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#F8F5ED] hover:opacity-90"
             >
               Save Preferences
             </button>
           </div>
-        </section>
+        </EditorialCard>
 
-        {/* AI Provider API Keys */}
-        <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
-          <h2 className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            <Key className="h-3.5 w-3.5 text-[#42D6C5]" />
-            AI Provider Configuration
-          </h2>
-          <p className="mb-4 text-xs text-[var(--text-secondary)]">
-            Keys are AES-256-GCM encrypted at rest on the backend and never returned to the browser.
-          </p>
-
+        {/* 02 AI Provider Configuration */}
+        <EditorialCard
+          indexLabel="02 / API CREDENTIALS"
+          title="AI Provider Configuration"
+          subtitle="Keys are AES-256-GCM encrypted at rest on the backend and never returned to the browser."
+          accentColor="var(--accent-yellow)"
+        >
           <div className="space-y-4">
             {/* Gemini */}
-            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5">
-              <div className="mb-2 flex items-center justify-between">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4">
+              <div className="mb-2.5 flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-semibold text-[var(--text-primary)]">
-                    Google Gemini API (Primary)
+                  <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
+                    <Key className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+                    Google Gemini API
                   </div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">
+                  <div className="font-mono text-[10px] text-[var(--text-secondary)]">
                     Free-tier verified: gemini-3.8-flash, gemini-3.5-flash-lite
                   </div>
                 </div>
                 {getStatus('gemini')?.configured ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#42D6C5]">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase text-[var(--accent-green)]">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Configured ({getStatus('gemini')?.source})
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-amber-400">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase text-[var(--accent-primary)]">
                     <XCircle className="h-3.5 w-3.5" /> Not configured
                   </span>
                 )}
@@ -268,14 +279,14 @@ export function SettingsPage() {
                   type="password"
                   value={geminiKey}
                   onChange={(e) => setGeminiKey(e.target.value)}
-                  placeholder="Enter Gemini API key (AIza...)"
-                  className="min-w-[200px] flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+                  placeholder="Enter Gemini API key"
+                  className="min-w-[200px] flex-1 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
                 />
                 <button
                   type="button"
                   disabled={!geminiKey.trim() || saveKeyMutation.isPending}
                   onClick={() => saveKeyMutation.mutate({ provider: 'gemini', apiKey: geminiKey.trim() })}
-                  className="rounded-lg bg-[#8B7CFF] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+                  className="bg-[var(--accent-primary)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#F8F5ED] disabled:opacity-40"
                 >
                   Save Key
                 </button>
@@ -283,31 +294,32 @@ export function SettingsPage() {
                   type="button"
                   disabled={testingProvider === 'gemini'}
                   onClick={() => testProvider('gemini')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   {testingProvider === 'gemini' && <Loader2 className="h-3 w-3 animate-spin" />}
-                  Test Connection
+                  Test
                 </button>
               </div>
             </div>
 
             {/* OpenRouter */}
-            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5">
-              <div className="mb-2 flex items-center justify-between">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4">
+              <div className="mb-2.5 flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-semibold text-[var(--text-primary)]">
-                    OpenRouter API (Secondary / Fallback)
+                  <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
+                    <Key className="h-3.5 w-3.5 text-[var(--accent-yellow)]" />
+                    OpenRouter API
                   </div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">
-                    Free-tier router: openrouter/free & verified :free endpoints
+                  <div className="font-mono text-[10px] text-[var(--text-secondary)]">
+                    Free-tier: nvidia/nemotron-3-ultra-550b-a55b:free & openrouter/free
                   </div>
                 </div>
                 {getStatus('openrouter')?.configured ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#42D6C5]">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase text-[var(--accent-green)]">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Configured ({getStatus('openrouter')?.source})
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-amber-400">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase text-[var(--accent-primary)]">
                     <XCircle className="h-3.5 w-3.5" /> Not configured
                   </span>
                 )}
@@ -317,8 +329,8 @@ export function SettingsPage() {
                   type="password"
                   value={openrouterKey}
                   onChange={(e) => setOpenrouterKey(e.target.value)}
-                  placeholder="Enter OpenRouter API key (sk-or-...)"
-                  className="min-w-[200px] flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+                  placeholder="Enter OpenRouter API key"
+                  className="min-w-[200px] flex-1 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
                 />
                 <button
                   type="button"
@@ -326,7 +338,7 @@ export function SettingsPage() {
                   onClick={() =>
                     saveKeyMutation.mutate({ provider: 'openrouter', apiKey: openrouterKey.trim() })
                   }
-                  className="rounded-lg bg-[#8B7CFF] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+                  className="bg-[var(--accent-primary)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#F8F5ED] disabled:opacity-40"
                 >
                   Save Key
                 </button>
@@ -334,53 +346,53 @@ export function SettingsPage() {
                   type="button"
                   disabled={testingProvider === 'openrouter'}
                   onClick={() => testProvider('openrouter')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   {testingProvider === 'openrouter' && <Loader2 className="h-3 w-3 animate-spin" />}
-                  Test Connection
+                  Test
                 </button>
               </div>
             </div>
           </div>
-        </section>
+        </EditorialCard>
 
-        {/* Data & Privacy */}
-        <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
-          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />
-            Data & Privacy
-          </h2>
+        {/* 03 Data & Privacy */}
+        <EditorialCard
+          indexLabel="03 / DATA GOVERNANCE"
+          title="Data & Privacy"
+          accentColor="var(--accent-green)"
+        >
           <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2 text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--text-primary)]"
             >
-              <Download className="h-3.5 w-3.5" /> Export Conversations & Notes
+              <Download className="h-3.5 w-3.5" /> Export Data
             </button>
             <button
               type="button"
               onClick={handleClearDocs}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2 text-xs text-amber-300 hover:border-amber-400/40"
+              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--accent-yellow)]"
             >
-              <Trash2 className="h-3.5 w-3.5" /> Clear Uploaded Documents
+              <Trash2 className="h-3.5 w-3.5" /> Clear Documents
             </button>
             <button
               type="button"
               onClick={handleDeleteConversations}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2 text-xs text-rose-300 hover:border-rose-500/40"
+              className="inline-flex items-center gap-1.5 border border-[var(--accent-primary)] bg-[var(--bg-primary)] px-3.5 py-2 font-mono text-xs text-[var(--accent-primary)]"
             >
-              <Trash2 className="h-3.5 w-3.5" /> Delete All Conversations
+              <Trash2 className="h-3.5 w-3.5" /> Delete Conversations
             </button>
             <button
               type="button"
               onClick={handleDeleteAccount}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-300 hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1.5 bg-[var(--accent-primary)] px-3.5 py-2 font-mono text-xs font-semibold text-[#F8F5ED]"
             >
-              <Trash2 className="h-3.5 w-3.5" /> Delete Account
+              <ShieldAlert className="h-3.5 w-3.5" /> Delete Account
             </button>
           </div>
-        </section>
+        </EditorialCard>
       </div>
     </div>
   );

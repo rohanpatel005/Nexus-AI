@@ -6,33 +6,30 @@ export function SplashScreen() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg-primary)] nexus-grid-bg"
+      transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg-primary)] bauhaus-grid-bg"
     >
-      <div
-        className="pointer-events-none absolute h-64 w-64 rounded-full blur-3xl opacity-20"
-        style={{
-          background: 'radial-gradient(circle, var(--accent-primary) 0%, transparent 70%)',
-        }}
-      />
       <motion.div
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex flex-col items-center gap-4"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col items-center gap-4 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-10 py-8"
       >
-        <NexusLogo size={52} animated />
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold tracking-[0.22em] text-[var(--text-primary)]">
+        <NexusLogo size={48} animated />
+        <div className="text-center">
+          <div className="font-display text-sm font-bold tracking-[0.26em] text-[var(--text-primary)]">
             NEXUS AI
-          </span>
+          </div>
+          <div className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[var(--text-secondary)]">
+            INTELLIGENCE, IN MOTION.
+          </div>
         </div>
-        <div className="h-0.5 w-28 overflow-hidden rounded-full bg-[var(--border-subtle)]">
+        <div className="h-[3px] w-36 overflow-hidden bg-[var(--border-subtle)]">
           <motion.div
-            className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#8B7CFF] to-[#42D6C5]"
+            className="h-full w-1/2 bg-[var(--accent-primary)]"
             initial={{ x: '-100%' }}
             animate={{ x: '200%' }}
-            transition={{ repeat: Infinity, duration: 1.1, ease: 'easeInOut' }}
+            transition={{ repeat: Infinity, duration: 1.0, ease: 'easeInOut' }}
           />
         </div>
       </motion.div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   BookmarkPlus,
   Check,
   Copy,
@@ -10,7 +11,6 @@ import {
   ThumbsDown,
   ThumbsUp,
   Trash2,
-  AlertCircle,
 } from 'lucide-react';
 import { messageEntrance } from '@/animations/variants';
 import { MarkdownRenderer } from './MarkdownRenderer';
@@ -57,7 +57,7 @@ export function MessageBubble({
       >
         <div className="max-w-[82%] sm:max-w-[74%]">
           {editing ? (
-            <div className="rounded-xl border border-[#8B7CFF] bg-[var(--bg-elevated)] p-3">
+            <div className="border border-[var(--accent-primary)] bg-[var(--bg-secondary)] p-3">
               <textarea
                 rows={3}
                 value={draft}
@@ -71,9 +71,9 @@ export function MessageBubble({
                     setEditing(false);
                     setDraft(message.content);
                   }}
-                  className="rounded-md px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
+                  className="px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
                 >
-                  Cancel
+                  CANCEL
                 </button>
                 <button
                   type="button"
@@ -83,14 +83,14 @@ export function MessageBubble({
                       setEditing(false);
                     }
                   }}
-                  className="rounded-md bg-[#8B7CFF] px-3 py-1 text-xs font-medium text-white"
+                  className="bg-[var(--accent-primary)] px-3 py-1 font-display text-xs font-semibold text-[#F8F5ED]"
                 >
-                  Save & Resend
+                  SAVE & RESEND
                 </button>
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-[#8B7CFF]/25 bg-[#8B7CFF]/12 px-4 py-2.5 text-sm leading-relaxed text-[var(--text-primary)]">
+            <div className="border border-[var(--border-strong)] border-r-[3px] border-r-[var(--accent-primary)] bg-[var(--bg-secondary)] px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)]">
               <p className="whitespace-pre-wrap">{message.content}</p>
             </div>
           )}
@@ -100,16 +100,16 @@ export function MessageBubble({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                className="p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                 title="Copy message"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#42D6C5]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[var(--accent-green)]" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
               {onEditResend && (
                 <button
                   type="button"
                   onClick={() => setEditing(true)}
-                  className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                  className="p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   title="Edit & resend"
                 >
                   <Pencil className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function MessageBubble({
                 <button
                   type="button"
                   onClick={() => onDelete(message.id)}
-                  className="rounded p-1 text-[var(--text-secondary)] hover:bg-rose-500/10 hover:text-rose-400"
+                  className="p-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
                   title="Delete message"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -137,17 +137,17 @@ export function MessageBubble({
       variants={messageEntrance}
       initial="hidden"
       animate="visible"
-      className="group flex items-start gap-3"
+      className="group flex items-start gap-3.5 border-b border-[var(--border-subtle)] pb-6"
     >
-      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[11px] font-bold text-[#8B7CFF]">
+      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--accent-yellow)] font-display text-xs font-bold text-[#282725]">
         N
       </div>
 
       <div className="min-w-0 flex-1">
-        <div className="mb-1 flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-          <span className="font-medium text-[var(--text-primary)]">NEXUS AI</span>
+        <div className="mb-1.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+          <span className="font-bold text-[var(--text-primary)]">NEXUS AI</span>
           {message.modelId && (
-            <span className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-1.5 py-0.5">
               {message.modelId}
             </span>
           )}
@@ -160,7 +160,7 @@ export function MessageBubble({
         )}
 
         {message.status === 'failed' && (
-          <div className="mt-2 flex items-center justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+          <div className="mt-3 flex items-center justify-between gap-3 border border-[var(--accent-primary)] bg-[var(--bg-secondary)] px-3 py-2 text-xs text-[var(--accent-primary)]">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{message.errorMessage || 'Generation failed.'}</span>
@@ -169,9 +169,9 @@ export function MessageBubble({
               <button
                 type="button"
                 onClick={() => onRetry(message.id)}
-                className="inline-flex items-center gap-1 rounded bg-rose-500/20 px-2.5 py-1 font-medium text-rose-200 hover:bg-rose-500/30"
+                className="inline-flex items-center gap-1 bg-[var(--accent-primary)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F8F5ED]"
               >
-                <RotateCcw className="h-3 w-3" /> Retry
+                <RotateCcw className="h-3 w-3" /> RETRY
               </button>
             )}
           </div>
@@ -185,9 +185,9 @@ export function MessageBubble({
                 href={c.url || '#'}
                 target={c.url ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:border-[#42D6C5]/50 hover:text-[var(--text-primary)]"
+                className="inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               >
-                <span className="font-mono text-[#42D6C5]">[{idx + 1}]</span>
+                <span className="font-mono font-bold text-[var(--accent-primary)]">[{idx + 1}]</span>
                 <span className="max-w-[180px] truncate">{c.title}</span>
               </a>
             ))}
@@ -196,24 +196,24 @@ export function MessageBubble({
 
         {/* Action Toolbar */}
         {message.status !== 'streaming' && (
-          <div className="mt-2 flex flex-wrap items-center gap-1 opacity-80 transition-opacity group-hover:opacity-100">
+          <div className="mt-3 flex flex-wrap items-center gap-1 opacity-80 transition-opacity group-hover:opacity-100">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#42D6C5]" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
+              {copied ? <Check className="h-3.5 w-3.5 text-[var(--accent-green)]" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'COPIED' : 'COPY'}</span>
             </button>
 
             {onRegenerate && (
               <button
                 type="button"
                 onClick={() => onRegenerate(message.id)}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                className="inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                <span>Regenerate</span>
+                <span>REGENERATE</span>
               </button>
             )}
 
@@ -221,10 +221,10 @@ export function MessageBubble({
               <button
                 type="button"
                 onClick={() => onSaveToLibrary(message)}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                className="inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               >
                 <BookmarkPlus className="h-3.5 w-3.5" />
-                <span>Save</span>
+                <span>SAVE</span>
               </button>
             )}
 
@@ -233,8 +233,8 @@ export function MessageBubble({
                 <button
                   type="button"
                   onClick={() => onFeedback(message.id, 'up')}
-                  className={`rounded-md p-1 transition-colors hover:bg-[var(--surface-hover)] ${
-                    message.feedback === 'up' ? 'text-[#42D6C5]' : 'text-[var(--text-secondary)]'
+                  className={`p-1 transition-colors hover:bg-[var(--surface-hover)] ${
+                    message.feedback === 'up' ? 'text-[var(--accent-green)]' : 'text-[var(--text-secondary)]'
                   }`}
                   title="Helpful"
                 >
@@ -243,8 +243,8 @@ export function MessageBubble({
                 <button
                   type="button"
                   onClick={() => onFeedback(message.id, 'down')}
-                  className={`rounded-md p-1 transition-colors hover:bg-[var(--surface-hover)] ${
-                    message.feedback === 'down' ? 'text-rose-400' : 'text-[var(--text-secondary)]'
+                  className={`p-1 transition-colors hover:bg-[var(--surface-hover)] ${
+                    message.feedback === 'down' ? 'text-[var(--accent-primary)]' : 'text-[var(--text-secondary)]'
                   }`}
                   title="Not helpful"
                 >
@@ -255,7 +255,7 @@ export function MessageBubble({
 
             {message.tokenUsage?.totalTokens && (
               <span className="ml-auto font-mono text-[10px] text-[var(--text-secondary)]">
-                {message.tokenUsage.totalTokens.toLocaleString()} tok
+                {message.tokenUsage.totalTokens.toLocaleString()} TOK
               </span>
             )}
           </div>

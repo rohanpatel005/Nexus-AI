@@ -5,6 +5,7 @@ import {
   Archive,
   BarChart3,
   BookOpen,
+  Briefcase,
   ChevronDown,
   ChevronLeft,
   Compass,
@@ -21,7 +22,6 @@ import {
   Settings,
   Terminal,
   Trash2,
-  Briefcase,
 } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
@@ -31,11 +31,11 @@ import { NexusLogo } from '@/components/ui/NexusLogo';
 import type { Conversation } from '@/types';
 
 const modeLinks = [
-  { label: 'GATE Tutor', to: '/app/gate', icon: GraduationCap },
-  { label: 'AI & LLM Research', to: '/app/ai-research', icon: Cpu },
-  { label: 'FDE Mentor', to: '/app/fde-mentor', icon: Briefcase },
-  { label: 'Software Dev', to: '/app/software-development', icon: Terminal },
-  { label: 'System Design', to: '/app/system-design', icon: Layers },
+  { num: '01', label: 'GATE Tutor', to: '/app/gate', icon: GraduationCap },
+  { num: '02', label: 'AI & LLM Research', to: '/app/ai-research', icon: Cpu },
+  { num: '03', label: 'FDE Mentor', to: '/app/fde-mentor', icon: Briefcase },
+  { num: '04', label: 'Software Dev', to: '/app/software-development', icon: Terminal },
+  { num: '05', label: 'System Design', to: '/app/system-design', icon: Layers },
 ];
 
 function groupConversationsByDate(conversations: Conversation[]) {
@@ -148,7 +148,7 @@ export function Sidebar() {
     if (items.length === 0) return null;
     return (
       <div className="mb-3">
-        <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <div className="px-2.5 pb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
           {label}
         </div>
         <div className="space-y-0.5">
@@ -172,7 +172,7 @@ export function Sidebar() {
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
                       onBlur={() => setEditingId(null)}
-                      className="w-full rounded-md border border-[#8B7CFF] bg-[var(--bg-elevated)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none"
+                      className="w-full border border-[var(--accent-primary)] bg-[var(--bg-secondary)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none"
                     />
                   </form>
                 ) : (
@@ -180,14 +180,14 @@ export function Sidebar() {
                     <Link
                       to={`/app/chat/${conv.id}`}
                       onClick={() => setMobileSidebarOpen(false)}
-                      className={`flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+                      className={`flex min-w-0 flex-1 items-center gap-2 border-l-2 px-2.5 py-1.5 text-xs transition-colors ${
                         active
-                          ? 'bg-[#8B7CFF]/15 font-medium text-[var(--text-primary)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+                          ? 'border-[var(--accent-primary)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-primary)]'
+                          : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {conv.isPinned ? (
-                        <Pin className="h-3 w-3 shrink-0 text-[#42D6C5]" />
+                        <Pin className="h-3 w-3 shrink-0 text-[var(--accent-yellow)]" />
                       ) : (
                         <MessageSquare className="h-3.5 w-3.5 shrink-0 opacity-70" />
                       )}
@@ -196,7 +196,7 @@ export function Sidebar() {
                     <button
                       type="button"
                       onClick={() => setMenuConvId(menuConvId === conv.id ? null : conv.id)}
-                      className="mr-1 rounded p-1 text-[var(--text-secondary)] opacity-0 transition-opacity hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] group-hover:opacity-100"
+                      className="mr-1 p-1 text-[var(--text-secondary)] opacity-0 transition-opacity hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] group-hover:opacity-100"
                       aria-label="Conversation actions"
                     >
                       <MoreHorizontal className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function Sidebar() {
                 )}
 
                 {menuConvId === conv.id && (
-                  <div className="absolute right-1 top-8 z-30 w-36 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1 shadow-xl">
+                  <div className="absolute right-1 top-8 z-30 w-36 border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-1 shadow-xl">
                     <button
                       type="button"
                       onClick={() => {
@@ -213,28 +213,28 @@ export function Sidebar() {
                         setEditingId(conv.id);
                         setMenuConvId(null);
                       }}
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2 px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <Pencil className="h-3 w-3" /> Rename
                     </button>
                     <button
                       type="button"
                       onClick={() => togglePinMutation.mutate({ id: conv.id, isPinned: conv.isPinned })}
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2 px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <Pin className="h-3 w-3" /> {conv.isPinned ? 'Unpin' : 'Pin'}
                     </button>
                     <button
                       type="button"
                       onClick={() => archiveMutation.mutate(conv.id)}
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2 px-2 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <Archive className="h-3 w-3" /> Archive
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteMutation.mutate(conv.id)}
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-rose-400 hover:bg-rose-500/10"
+                      className="flex w-full items-center gap-2 px-2 py-1.5 text-xs text-[var(--accent-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <Trash2 className="h-3 w-3" /> Delete
                     </button>
@@ -248,24 +248,24 @@ export function Sidebar() {
     );
   };
 
-  if (!sidebarOpen) {
-    return null;
-  }
+  if (!sidebarOpen) return null;
 
   return (
-    <aside className="flex h-full w-[260px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)]">
+    <aside className="flex h-full w-[264px] shrink-0 flex-col border-r border-[var(--border-strong)] bg-[var(--bg-sidebar)]">
       {/* Header */}
-      <div className="flex h-14 items-center justify-between px-3.5">
+      <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-3.5">
         <Link to="/app" className="flex items-center gap-2.5" onClick={() => setMobileSidebarOpen(false)}>
           <NexusLogo size={26} />
-          <span className="text-sm font-semibold tracking-[0.14em] text-[var(--text-primary)]">
-            NEXUS AI
-          </span>
+          <div>
+            <div className="font-display text-sm font-bold tracking-[0.16em] text-[var(--text-primary)]">
+              NEXUS AI
+            </div>
+          </div>
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="hidden rounded-md p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:inline-flex"
+          className="hidden p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:inline-flex"
           title="Collapse sidebar"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -273,17 +273,17 @@ export function Sidebar() {
       </div>
 
       {/* New Chat & Search */}
-      <div className="space-y-2 px-3 pb-3">
+      <div className="space-y-2 border-b border-[var(--border-subtle)] p-3">
         <button
           type="button"
           onClick={() => {
             setMobileSidebarOpen(false);
             navigate('/app/chat/new');
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#8B7CFF]/40 bg-[#8B7CFF]/12 px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-all hover:bg-[#8B7CFF]/20 active:scale-[0.99]"
+          className="flex w-full items-center justify-center gap-2 bg-[var(--accent-primary)] px-3 py-2 font-display text-xs font-semibold tracking-wider text-[#F8F5ED] transition-opacity hover:opacity-90 active:scale-[0.99]"
         >
-          <Plus className="h-3.5 w-3.5 text-[#8B7CFF]" />
-          New Chat
+          <Plus className="h-3.5 w-3.5" />
+          NEW SESSION
         </button>
 
         <div className="relative">
@@ -292,20 +292,20 @@ export function Sidebar() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search conversations..."
-            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-1.5 pl-8 pr-2.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-secondary)] outline-none transition-colors focus:border-[#8B7CFF]"
+            placeholder="Filter conversations..."
+            className="w-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-1.5 pl-8 pr-2.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-secondary)] outline-none transition-colors focus:border-[var(--text-primary)]"
           />
         </div>
       </div>
 
       {/* Scrollable Navigation + History */}
-      <div className="flex-1 overflow-y-auto px-2 pb-3">
+      <div className="flex-1 overflow-y-auto px-2 py-3">
         {/* Learning Modes */}
         <div className="mb-3">
           <button
             type="button"
             onClick={() => setModesExpanded((v) => !v)}
-            className="flex w-full items-center justify-between px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="flex w-full items-center justify-between px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <span>Learning Modes</span>
             <ChevronDown className={`h-3 w-3 transition-transform ${modesExpanded ? '' : '-rotate-90'}`} />
@@ -326,14 +326,17 @@ export function Sidebar() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setMobileSidebarOpen(false)}
-                      className={`relative flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+                      className={`relative flex items-center justify-between border-l-2 px-2.5 py-1.5 text-xs transition-colors ${
                         active
-                          ? 'bg-[#8B7CFF]/15 font-medium text-[var(--text-primary)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+                          ? 'border-[var(--accent-primary)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-primary)]'
+                          : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#8B7CFF]' : ''}`} />
-                      <span>{item.label}</span>
+                      <span className="flex items-center gap-2">
+                        <Icon className={`h-3.5 w-3.5 ${active ? 'text-[var(--accent-primary)]' : ''}`} />
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-60">{item.num}</span>
                     </Link>
                   );
                 })}
@@ -347,10 +350,10 @@ export function Sidebar() {
           <Link
             to="/app/ai-research"
             onClick={() => setMobileSidebarOpen(false)}
-            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+            className={`flex items-center gap-2.5 border-l-2 px-2.5 py-1.5 text-xs transition-colors ${
               location.pathname === '/app/ai-research'
-                ? 'bg-[#42D6C5]/15 font-medium text-[var(--text-primary)]'
-                : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+                ? 'border-[var(--accent-yellow)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-primary)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Compass className="h-3.5 w-3.5" />
@@ -359,10 +362,10 @@ export function Sidebar() {
           <Link
             to="/app/library"
             onClick={() => setMobileSidebarOpen(false)}
-            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+            className={`flex items-center gap-2.5 border-l-2 px-2.5 py-1.5 text-xs transition-colors ${
               location.pathname === '/app/library'
-                ? 'bg-[#8B7CFF]/15 font-medium text-[var(--text-primary)]'
-                : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+                ? 'border-[var(--accent-green)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-primary)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
@@ -371,10 +374,10 @@ export function Sidebar() {
           <Link
             to="/app/analytics"
             onClick={() => setMobileSidebarOpen(false)}
-            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+            className={`flex items-center gap-2.5 border-l-2 px-2.5 py-1.5 text-xs transition-colors ${
               location.pathname === '/app/analytics'
-                ? 'bg-[#8B7CFF]/15 font-medium text-[var(--text-primary)]'
-                : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+                ? 'border-[var(--accent-primary)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-primary)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
             }`}
           >
             <BarChart3 className="h-3.5 w-3.5" />
@@ -390,8 +393,8 @@ export function Sidebar() {
         {renderGroup('Older', grouped.older)}
 
         {conversations.length === 0 && (
-          <div className="px-3 py-4 text-center text-[11px] text-[var(--text-secondary)]">
-            No conversations yet. Start a new chat above.
+          <div className="px-3 py-4 text-center font-mono text-[11px] text-[var(--text-secondary)]">
+            No sessions recorded.
           </div>
         )}
       </div>
@@ -404,7 +407,7 @@ export function Sidebar() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
-              className="mb-2 space-y-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1.5 shadow-xl"
+              className="mb-2 space-y-1 border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-1.5 shadow-xl"
             >
               <Link
                 to="/app/settings"
@@ -412,7 +415,7 @@ export function Sidebar() {
                   setProfileOpen(false);
                   setMobileSidebarOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <Settings className="h-3.5 w-3.5" />
                 Settings & API Keys
@@ -420,7 +423,7 @@ export function Sidebar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-rose-400 hover:bg-rose-500/10"
+                className="flex w-full items-center gap-2 px-2.5 py-1.5 text-xs text-[var(--accent-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out
@@ -432,16 +435,16 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => setProfileOpen((p) => !p)}
-          className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-[var(--surface-hover)]"
+          className="flex w-full items-center gap-2.5 px-2 py-1.5 text-left transition-colors hover:bg-[var(--surface-hover)]"
         >
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#8B7CFF]/20 text-xs font-semibold text-[#8B7CFF]">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--accent-yellow)] font-display text-xs font-bold text-[#282725]">
             {user?.displayName?.[0]?.toUpperCase() || 'N'}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-medium text-[var(--text-primary)]">
+            <div className="truncate text-xs font-semibold text-[var(--text-primary)]">
               {user?.displayName || 'Workspace User'}
             </div>
-            <div className="truncate text-[10px] text-[var(--text-secondary)]">{user?.email}</div>
+            <div className="truncate font-mono text-[10px] text-[var(--text-secondary)]">{user?.email}</div>
           </div>
           <Settings className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
         </button>

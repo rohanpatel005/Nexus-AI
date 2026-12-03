@@ -1,8 +1,9 @@
 import { Outlet } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, PanelRight, PanelLeft, Sun, X } from 'lucide-react';
+import { Command, Menu, Moon, PanelLeft, PanelRight, Sun, X } from 'lucide-react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { ModelSelector } from '@/components/chat/ModelSelector';
+import { CommandPalette } from '@/components/bauhaus/CommandPalette';
 import { useUIStore } from '@/stores/useUIStore';
 import { LEARNING_MODES } from '@/types';
 
@@ -23,15 +24,17 @@ export function WorkspaceLayout() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <CommandPalette />
+
       {/* Desktop Sidebar */}
       <div className="hidden h-full lg:flex">
         <AnimatePresence initial={false}>
           {sidebarOpen && (
             <motion.div
               initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 260, opacity: 1 }}
+              animate={{ width: 264, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="h-full overflow-hidden"
             >
               <Sidebar />
@@ -49,20 +52,20 @@ export function WorkspaceLayout() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileSidebarOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/55"
             />
             <motion.div
-              initial={{ x: -260 }}
+              initial={{ x: -264 }}
               animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ x: -264 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 h-full"
             >
               <Sidebar />
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(false)}
-                className="absolute right-2 top-3 rounded-md p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="absolute right-2 top-3 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 aria-label="Close navigation"
               >
                 <X className="h-4 w-4" />
@@ -75,12 +78,12 @@ export function WorkspaceLayout() {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar */}
-        <header className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 px-4 backdrop-blur-md">
+        <header className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-strong)] bg-[var(--bg-primary)] px-4">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="rounded-md p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:hidden"
+              className="p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
@@ -89,7 +92,7 @@ export function WorkspaceLayout() {
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="hidden rounded-md p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:inline-flex"
+                className="hidden p-1.5 text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:inline-flex"
                 title="Expand sidebar"
               >
                 <PanelLeft className="h-4 w-4" />
@@ -99,13 +102,10 @@ export function WorkspaceLayout() {
             <ModelSelector />
 
             <span
-              className="hidden items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] sm:inline-flex"
+              className="hidden items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-primary)] sm:inline-flex"
               title="Active Learning Mode"
             >
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: modeMeta.accent }}
-              />
+              <span className="h-2 w-2" style={{ backgroundColor: modeMeta.accent }} />
               {modeMeta.shortTitle}
             </span>
           </div>
@@ -113,9 +113,18 @@ export function WorkspaceLayout() {
           <div className="flex items-center gap-1.5">
             <button
               type="button"
+              onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
+              className="hidden items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] md:inline-flex"
+              title="Command Palette (Ctrl+K)"
+            >
+              <Command className="h-3 w-3" />
+              <span>CTRL+K</span>
+            </button>
+            <button
+              type="button"
               onClick={toggleTheme}
-              className="rounded-lg p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
-              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              className="border border-transparent p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              title={`Switch to ${theme === 'dark' ? 'Warm Ivory (Light)' : 'Bauhaus Dark'} theme`}
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -123,8 +132,10 @@ export function WorkspaceLayout() {
             <button
               type="button"
               onClick={() => setRightPanelOpen(!rightPanelOpen)}
-              className={`rounded-lg p-2 transition-colors hover:bg-[var(--surface-hover)] ${
-                rightPanelOpen ? 'text-[#8B7CFF]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              className={`border p-2 transition-colors hover:bg-[var(--surface-hover)] ${
+                rightPanelOpen
+                  ? 'border-[var(--accent-primary)] text-[var(--accent-primary)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
               }`}
               title="Toggle context panel"
               aria-label="Toggle context panel"

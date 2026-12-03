@@ -64,7 +64,6 @@ export function ChatPage() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Handle initial prompt from query string (?prompt=...)
   useEffect(() => {
     const initialPrompt = searchParams.get('prompt');
     if (initialPrompt && isNew && !isStreaming) {
@@ -273,14 +272,17 @@ export function ChatPage() {
 
   return (
     <div className="flex h-full w-full min-w-0">
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col bg-[var(--bg-primary)]">
         {/* Conversation Header */}
-        <div className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4">
-          <h1 className="truncate text-xs font-medium text-[var(--text-primary)]">
-            {conversationData?.conversation?.title || `New ${modeMeta.shortTitle} Session`}
-          </h1>
-          <span className="text-[11px] text-[var(--text-secondary)]">
-            {messages.length} {messages.length === 1 ? 'message' : 'messages'}
+        <div className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="h-2 w-2 shrink-0" style={{ backgroundColor: modeMeta.accent }} />
+            <h1 className="truncate font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+              {conversationData?.conversation?.title || `New ${modeMeta.shortTitle} Session`}
+            </h1>
+          </div>
+          <span className="font-mono text-[10px] uppercase text-[var(--text-secondary)]">
+            {messages.length} {messages.length === 1 ? 'TURN' : 'TURNS'}
           </span>
         </div>
 
@@ -288,19 +290,27 @@ export function ChatPage() {
         <div className="flex-1 overflow-y-auto px-4 py-6">
           <div className="mx-auto max-w-3xl space-y-6">
             {messages.length === 0 && (
-              <div className="py-12 text-center">
-                <h2 className="text-lg font-semibold text-[var(--text-primary)]">{modeMeta.title}</h2>
-                <p className="mx-auto mt-1 max-w-md text-xs text-[var(--text-secondary)]">
+              <div className="border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6">
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-primary)]">
+                  {modeMeta.shortTitle}
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                  {modeMeta.title}
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {modeMeta.description}
                 </p>
-                <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {modeMeta.starterPrompts.map((p, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => handleSend(p)}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3 text-left text-xs leading-relaxed text-[var(--text-secondary)] transition-colors hover:border-[#8B7CFF]/50 hover:text-[var(--text-primary)]"
+                      className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-left text-xs leading-relaxed text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
                     >
+                      <span className="mb-1 block font-mono text-[10px] text-[var(--text-secondary)]">
+                        0{i + 1}
+                      </span>
                       {p}
                     </button>
                   ))}
@@ -325,7 +335,7 @@ export function ChatPage() {
         </div>
 
         {/* Composer */}
-        <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3">
+        <div className="shrink-0 border-t border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3">
           <MessageComposer
             onSend={(text) => handleSend(text)}
             onStop={handleStop}

@@ -50,9 +50,9 @@ export function MessageComposer({
           {attachedDocs.map((doc) => (
             <span
               key={doc.id}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
             >
-              <FileText className="h-3.5 w-3.5 text-[#42D6C5]" />
+              <FileText className="h-3.5 w-3.5 text-[var(--accent-green)]" />
               <span className="max-w-[160px] truncate">{doc.originalName}</span>
               {onDetachDoc && (
                 <button
@@ -68,7 +68,7 @@ export function MessageComposer({
         </div>
       )}
 
-      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-2.5 shadow-lg transition-colors focus-within:border-[#8B7CFF]">
+      <div className="border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-2.5 transition-colors focus-within:border-[var(--text-primary)]">
         <textarea
           ref={textareaRef}
           rows={1}
@@ -91,7 +91,7 @@ export function MessageComposer({
           <div className="flex items-center gap-2">
             {onUploadFile && (
               <label
-                className="cursor-pointer rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                className="cursor-pointer p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                 title="Attach PDF, DOCX, MD, or TXT"
               >
                 <Paperclip className="h-4 w-4" />
@@ -111,7 +111,7 @@ export function MessageComposer({
             <select
               value={activeLearningMode}
               onChange={(e) => setActiveLearningMode(e.target.value as LearningMode)}
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] outline-none focus:border-[#8B7CFF]"
+              className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)]"
               aria-label="Learning mode"
             >
               {LEARNING_MODES.map((m) => (
@@ -127,17 +127,17 @@ export function MessageComposer({
               <button
                 type="button"
                 onClick={onStop}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/30"
+                className="inline-flex items-center gap-1.5 bg-[var(--accent-primary)] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase text-[#F8F5ED] transition-opacity hover:opacity-90"
               >
                 <Square className="h-3 w-3 fill-current" />
-                Stop
+                STOP
               </button>
             ) : (
               <button
                 type="button"
                 disabled={!text.trim()}
                 onClick={handleSubmit}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#8B7CFF] text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-35"
+                className="inline-flex h-8 w-8 items-center justify-center bg-[var(--accent-primary)] text-[#F8F5ED] transition-all hover:opacity-90 active:scale-95 disabled:opacity-35"
                 aria-label="Send message"
               >
                 <ArrowUp className="h-4 w-4" />

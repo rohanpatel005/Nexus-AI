@@ -30,7 +30,7 @@ interface UIState {
 }
 
 export const useUIStore = create<UIState>((set) => ({
-  theme: (localStorage.getItem('nexus_theme') as 'dark' | 'light') || 'dark',
+  theme: (localStorage.getItem('nexus_theme') as 'dark' | 'light') || 'light',
   sidebarOpen: true,
   mobileSidebarOpen: false,
   rightPanelOpen: false,
