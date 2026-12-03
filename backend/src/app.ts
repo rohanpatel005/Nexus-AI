@@ -20,10 +20,25 @@ import settingsRoutes from './modules/settings/settings.routes';
 export function createApp() {
   const app = express();
 
+  const allowedOrigins = new Set(
+    env.FRONTEND_URL.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+
   app.use(helmet());
   app.use(
     cors({
-      origin: env.FRONTEND_URL.split(',').map((s) => s.trim()),
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        if (
+          allowedOrigins.has(origin) ||
+          /^https:\/\/nexus-[a-z0-9-]+\.vercel\.app$/i.test(origin)
+        ) {
+          return callback(null, true);
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
     })
   );
