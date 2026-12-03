@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -204,6 +205,7 @@ export function App() {
           </Suspense>
         </BrowserRouter>
         <ToastContainer />
+        <Analytics />
       </QueryClientProvider>
     </MotionConfig>
   );
